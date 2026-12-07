@@ -11,7 +11,7 @@
 #   Read, Write, Edit, Glob, Grep, WebFetch, Skill, ToolSearch,
 #   Bash(node *), Bash(python3 *), Bash(ls *), Bash(mkdir *),
 #   Gmail: search_threads, get_thread, list_drafts, create_draft
-#   Calendar: list_events, search_events, get_event
+#   Calendar: list_events, search_events, get_event, create_event (confirmed interviews only)
 set -euo pipefail
 
 LABEL="com.career-ops.scheduled-run"
@@ -46,7 +46,7 @@ fi
 
 mkdir -p "$REPO/batch/nightly" "$HOME/Library/LaunchAgents"
 
-ALLOWED='Read Write Edit Glob Grep WebFetch Skill ToolSearch Bash(node *) Bash(python3 *) Bash(ls *) Bash(mkdir *) mcp__claude_ai_Gmail__search_threads mcp__claude_ai_Gmail__get_thread mcp__claude_ai_Gmail__list_drafts mcp__claude_ai_Gmail__create_draft mcp__claude_ai_Google_Calendar__list_events mcp__claude_ai_Google_Calendar__search_events mcp__claude_ai_Google_Calendar__get_event'
+ALLOWED='Read Write Edit Glob Grep WebFetch Skill ToolSearch Bash(node *) Bash(python3 *) Bash(ls *) Bash(mkdir *) mcp__claude_ai_Gmail__search_threads mcp__claude_ai_Gmail__get_thread mcp__claude_ai_Gmail__list_drafts mcp__claude_ai_Gmail__create_draft mcp__claude_ai_Google_Calendar__list_events mcp__claude_ai_Google_Calendar__search_events mcp__claude_ai_Google_Calendar__get_event mcp__claude_ai_Google_Calendar__create_event'
 
 xml_escape() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 REPO_X="$(printf '%s' "$REPO" | xml_escape)"

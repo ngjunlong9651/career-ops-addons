@@ -60,7 +60,7 @@ Below the threshold: note near misses (threshold minus 0.2) in the run log only.
 ## Step 6: inbox and calendar
 If the connectors are available:
 - Run `/auto-follow-up` in unattended mode (drafts only).
-- Run `/calendar-sync` in unattended mode (no new events).
+- Run `/calendar-sync` in unattended mode (it saves interviews confirmed by email to the calendar).
 Skip quietly if a connector is missing, and note it in the log.
 
 ## Step 7: wrap up
@@ -71,7 +71,7 @@ Skip quietly if a connector is missing, and note it in the log.
 ## Scheduling (`setup HH:MM`)
 On macOS, the schedule is a launchd job that runs `claude -p "/scheduled-run unattended"` in the repo every day at HH:MM.
 
-1. Show the user `scripts/install-launchd.sh` (in this skill's folder) and explain what it installs: one LaunchAgent `com.career-ops.scheduled-run`, logs to `batch/nightly/launchd-*.log`, and the permissions the headless run gets (listed in the script: read and write inside the repo, `node` scripts, Gmail and Calendar connectors; no browser).
+1. Show the user `scripts/install-launchd.sh` (in this skill's folder) and explain what it installs: one LaunchAgent `com.career-ops.scheduled-run`, logs to `batch/nightly/launchd-*.log`, and the permissions the headless run gets (listed in the script: read and write inside the repo, `node` scripts, draft-only Gmail, Calendar read plus creating interview events; no browser).
 2. The user runs it themselves, because it changes what runs without asking: `! bash .claude/skills/scheduled-run/scripts/install-launchd.sh 09:00`.
 3. Check with `launchctl list | grep career-ops`.
 

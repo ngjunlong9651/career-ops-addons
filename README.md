@@ -5,7 +5,7 @@ Three extra Claude Code skills for [career-ops](https://github.com/santifer/care
 | Skill | What it does |
 |---|---|
 | `/auto-follow-up` | Finds recruiter emails waiting on you (questions, scheduling, assessments, deadlines), thank-yous due after interviews, and applications overdue for a nudge. Drafts every reply in Gmail. Sends nothing until you say "send". |
-| `/calendar-sync` | Reads Google Calendar, lists upcoming interviews matched to your tracker and prep files, finds interview emails missing from the calendar, and flags clashes and prep gaps. Writes `data/interviews.md`. |
+| `/calendar-sync` | Reads Google Calendar, lists upcoming interviews matched to your tracker and prep files, saves interviews confirmed by email straight to your calendar (no invites sent, nothing moved or deleted), and flags clashes and prep gaps. Writes `data/interviews.md`. |
 | `/scheduled-run` | Runs the daily flow in order: scan, triage, evaluate, tailored CV per role above your apply threshold, tracker, application prep, inbox and calendar check. Run it on demand or daily with launchd. It never submits an application. |
 
 ## Needs
@@ -24,7 +24,7 @@ In Claude Code, inside the career-ops folder:
 ```
 ! bash .claude/skills/scheduled-run/scripts/install-launchd.sh 09:00
 ```
-Remove it with `--remove`. The headless run gets read and write access in the repo, `node` and `python3`, and draft-only Gmail plus read-only Calendar access. It has no browser and can't send email.
+Remove it with `--remove`. The headless run gets read and write access in the repo, `node` and `python3`, draft-only Gmail, and Calendar access to read events and add confirmed interviews. It has no browser and can't send email.
 
 ## Safety
 - Nothing is sent or submitted without you. Emails are drafts; applications stop before Submit.
